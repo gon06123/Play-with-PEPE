@@ -74,7 +74,7 @@ const RANKS = ['장난꾸러기', '골목대장', '얄미운 녀석', '악당', 
    ========================================================= */
 root.innerHTML = `
     <div class="pb-table">
-        <canvas class="pb-canvas" aria-label="페페 핀볼 테이블"></canvas>
+        <canvas class="pb-canvas" role="img" aria-label="페페 핀볼 테이블"></canvas>
         <div class="pb-pause" hidden>일시정지<small>창을 누르면 계속해요</small></div>
     </div>
     <div class="pb-side">

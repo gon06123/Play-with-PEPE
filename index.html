@@ -3,11 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Play with Pepe</title>
+    <title>Play with PEPE - 페페와 노는 레트로 윈도우 바탕화면</title>
+
+    <!-- SEO : 검색 엔진·SNS 가 이 페이지를 알아보게 하는 정보 -->
+    <meta name="description" content="옛날 윈도우 바탕화면에서 페페와 놀아요. 핀볼, 리듬 게임, 달리기, 그림판, 짤 검색, 명상까지 다양한 활동을 즐길 수 있는 학교 프로젝트 웹사이트.">
+    <meta name="author" content="gon06123">
+    <link rel="canonical" href="https://gon06123.github.io/Play-with-PEPE/">
+
+    <!-- 파비콘 (탭 아이콘) -->
+    <link rel="icon" type="image/png" href="images/icon-windowpepe.png">
+    <link rel="apple-touch-icon" href="images/icon-windowpepe.png">
+
+    <!-- 공유 미리보기 (Open Graph : 카카오톡·디스코드·페이스북 등 / Twitter) : 이미지는 전체 주소로 써야 함
+         미리보기 사진을 바꾸려면 og:image · twitter:image 의 경로만 바꾸기 (가로 1200 × 세로 630 사진이 가장 잘 보임) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Play with PEPE">
+    <meta property="og:title" content="Play with PEPE">
+    <meta property="og:description" content="옛날 윈도우 바탕화면에서 페페와 놀아요. 핀볼, 리듬 게임, 달리기, 그림판, 짤 검색, 명상까지!">
+    <meta property="og:url" content="https://gon06123.github.io/Play-with-PEPE/">
+    <meta property="og:image" content="https://gon06123.github.io/Play-with-PEPE/images/icon-windowpepe.png">
+    <meta property="og:image:alt" content="Play with PEPE 로고 - 윈도우 창 속 페페">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Play with PEPE">
+    <meta name="twitter:description" content="옛날 윈도우 바탕화면에서 페페와 놀아요. 핀볼, 리듬 게임, 달리기, 그림판, 짤 검색, 명상까지!">
+    <meta name="twitter:image" content="https://gon06123.github.io/Play-with-PEPE/images/icon-windowpepe.png">
     <!-- 글꼴 : Pixelify Sans = 사이트 전체 / DotGothic16 = 창 안 본문(p) · 바탕화면 타이틀 -->
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
     <!-- 바탕화면 배경 사진은 CSS 안에 있어서 늦게 발견됨 → 제일 먼저 받으라고 미리 알려줌 (style.css 의 #desktop 과 같은 경로) -->
     <link rel="preload" as="image" href="images/background.jpg">
+    <!-- 화면 크기 고정 : 창을 최대화했을 때의 크기(모니터 크기 - 브라우저 테두리·주소창)를 처음에 한 번 재서 기준으로 삼음
+         → 창을 줄이면 : 요소 크기·위치는 그대로, 창 밖으로 나간 부분은 잘림
+         → 창이 기준보다 커지면 (전체화면 등) : 커진 창에 꽉 차게 맞춤 (style.css 맨 위) -->
+    <script>
+        const BASE_W = screen.availWidth - (outerWidth - innerWidth);
+        const BASE_H = screen.availHeight - (outerHeight - innerHeight);
+        function fitScreen() {
+            window.SW = Math.max(BASE_W, innerWidth);
+            window.SH = Math.max(BASE_H, innerHeight);
+            document.documentElement.style.setProperty('--sw', SW + 'px');
+            document.documentElement.style.setProperty('--sh', SH + 'px');
+        }
+        fitScreen();
+        addEventListener('resize', fitScreen);
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="pinball.css">   <!-- 핀볼 -->
     <link rel="stylesheet" href="punch.css">     <!-- 펀치 -->
@@ -18,7 +57,7 @@
 </head>
 <body>
 
-    <!-- 크기 단위 : 1rem = 화면 너비의 1% (style.css 맨 위)
+    <!-- 크기 단위 : 1rem = 고정 화면 너비의 1% (style.css 맨 위 · <head> 의 화면 크기 고정 스크립트)
          → 피그마 프레임 너비가 2000px 이라면 피그마 px ÷ 20 = rem -->
 
     <!-- =====================================================
@@ -69,10 +108,10 @@
 
                 <!-- ▼ 바탕화면 타이틀 : Play with PEPE
                      위치·크기·색은 style.css 의 "바탕화면 타이틀" -->
-                <div id="desk-title" aria-label="Play with PEPE">
+                <h1 id="desk-title">
                     <span>Play with</span>
                     <span class="pepe-word">PEPE</span>
-                </div>
+                </h1>
 
                 <!-- =================================================
                      아이콘
@@ -176,7 +215,7 @@
                      ================================================= -->
                 <div class="window" id="win-whatispepe" data-title="What is PEPE">
                     <div class="window-body">
-                        <h1>What is PEPE?</h1>
+                        <h2>What is PEPE?</h2>
                         <img src="images/whatispepeimg1.jfif" alt="" style="width: 70%;">
                         <p>Pepe the Frog is a cartoon character created by American artist Matt Furie in 2005 for his comic series *Boy’s Club*. <br>
                             With his green face, big eyes, and expressive reactions, Pepe became a popular internet meme used to convey feelings such as happiness, sadness, and frustration. <br>
@@ -188,10 +227,54 @@
                         <hr>
 
                         <p>This website was created by</p>
-                        <p><a href="https://github.com/gon06123" target="_blank">https://github.com/gon06123</a></p>
+                        <p><a href="https://github.com/gon06123" target="_blank" rel="noopener">https://github.com/gon06123</a></p>
                         <p>and completed on 2026/10/22 <br><br>
                         It was made as a school project, and you can enjoy a variety of activities with Pepe here.<br><br>
                         Thank you for reading!</p>
+
+                        <hr>
+
+                        <!-- ▼ 크레딧 (출처) : 사이트에서 쓴 남의 것은 전부 여기에 적기
+                             - 항목 추가 = <li>...</li> 한 줄 복사 · 링크는 target="_blank" rel="noopener" -->
+                        <section class="credits" aria-labelledby="credits-title">
+                            <h3 id="credits-title">Credits</h3>
+
+                            <h4>Characters</h4>
+                            <ul>
+                                <li>Pepe the Frog, Brett, Landwolf &copy; Matt Furie, from the comic <i>Boy's Club</i>.
+                                    This is a non-commercial fan project and is not affiliated with Matt Furie.</li>
+                            </ul>
+
+                            <h4>Fonts</h4>
+                            <ul>
+                                <li><a href="https://fonts.google.com/specimen/Pixelify+Sans" target="_blank" rel="noopener">Pixelify Sans</a> by Stefie Justprince &mdash; SIL Open Font License 1.1</li>
+                                <li><a href="https://fonts.google.com/specimen/DotGothic16" target="_blank" rel="noopener">DotGothic16</a> by Fontworks Inc. &mdash; SIL Open Font License 1.1</li>
+                            </ul>
+
+                            <h4>Music &amp; Sound</h4>
+                            <ul>
+                                <li>Music player : &ldquo;Electro Swing&rdquo; by AurecTheme &mdash; <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a></li>
+                                <li>Brett : &ldquo;Funky Love Disco Pump&rdquo; by TeknoAXE</li>
+                                <li>Meditation : <a href="https://www.youtube.com/watch?v=wDaqicVmpqo" target="_blank" rel="noopener">&ldquo;Fireflies - Minecraft&rdquo; (YouTube)</a></li>
+                                <li>Punch sound effect by SoraAtWOD &mdash; <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a></li>
+                                <li>&ldquo;REEE&rdquo; and banana cat crying sounds &mdash; internet meme sounds</li>
+                            </ul>
+
+                            <h4>Images</h4>
+                            <ul>
+                                <li>Pepe meme images and GIFs are collected from the internet. All rights belong to their original creators.</li>
+                                <li>Pepe Explorer GIFs &mdash; <a href="https://giphy.com/" target="_blank" rel="noopener">Powered by GIPHY</a></li>
+                            </ul>
+
+                            <h4>Data &amp; Inspiration</h4>
+                            <ul>
+                                <li>Pepe Coin chart : PEPE / USDT price data from the <a href="https://www.binance.com/" target="_blank" rel="noopener">Binance</a> public API</li>
+                                <li>Pepe Chrome : inspired by the Google Chrome offline dinosaur game</li>
+                                <li>Desktop design : inspired by classic Windows 98</li>
+                            </ul>
+
+                            <p class="copyright">&copy; 2026 gon06123. All rights reserved.</p>
+                        </section>
                     </div>
                 </div>
 
@@ -208,7 +291,7 @@
 박자에 맞춰 화면 클릭 또는 스페이스바
 잘 맞출수록 조명·디스코볼이 바탕화면까지 번져요" data-fx="glitch" data-close-only>
                     <div class="window-body brett">
-                        <canvas id="brett-canvas" width="640" height="640" aria-label="리듬에 맞춰 주먹을 흔드는 선글라스 낀 파란 개구리"></canvas>
+                        <canvas id="brett-canvas" width="640" height="640" role="img" aria-label="리듬에 맞춰 주먹을 흔드는 선글라스 낀 파란 개구리"></canvas>
                         <div class="brett-row"><label for="brett-bpm">템포</label><input id="brett-bpm" type="range" min="80" max="150" value="115"><output id="brett-bpm-out">115</output></div>
                         <div class="brett-row"><label for="brett-eng">신남</label><input id="brett-eng" type="range" min="0" max="100" value="75"><output id="brett-eng-out">75</output></div>
                     </div>
@@ -266,7 +349,7 @@ Pepe Explorer 에서 '갤러리에 저장' 한 짤도 여기 모여요 (Delete =
                                 <span id="music-time">00:00</span>
                                 <div class="music-title"><span id="music-title">노래를 고르세요</span></div>
                             </div>
-                            <canvas id="music-viz"></canvas>
+                            <canvas id="music-viz" role="img" aria-label="음악에 맞춰 움직이는 이퀄라이저 막대"></canvas>
                         </div>
 
                         <input id="music-seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
@@ -309,7 +392,7 @@ Pepe Explorer 에서 '갤러리에 저장' 한 짤도 여기 모여요 (Delete =
                             <!-- 바탕화면 gif 전환 (상승 pepecoin1 ↔ 하락 pepecoin2) -->
                             <button class="btn" id="coin-bg">배경 ▲</button>
                         </div>
-                        <div class="coin-area"><canvas id="coin-canvas"></canvas></div>
+                        <div class="coin-area"><canvas id="coin-canvas" role="img" aria-label="PEPE / USDT 실시간 가격 캔들 차트"></canvas></div>
                     </div>
                 </div>
 
@@ -346,7 +429,7 @@ Pepe Explorer 에서 '갤러리에 저장' 한 짤도 여기 모여요 (Delete =
                         <!-- 스티커 도구일 때만 보이는 갤러리 사진 목록 (script.js 가 갤러리에서 가져와 채움) -->
                         <div class="paint-pick" id="paint-pick" hidden></div>
 
-                        <div class="paint-area"><canvas id="paint-canvas"></canvas></div>
+                        <div class="paint-area"><canvas id="paint-canvas" role="img" aria-label="바탕화면 배경 위에 그림을 그리는 그림판"></canvas></div>
 
                         <div class="paint-palette">
                             <!-- 지금 고른 색 : 누르면 색 선택 패널이 열림 -->
@@ -482,15 +565,15 @@ Z / ← = 왼쪽 플리퍼 · / / → = 오른쪽 플리퍼
     <!-- Brett : 시작하면 불이 꺼지듯 어두워지는 막 + 바탕화면까지 퍼지는 조명
          (작업표시줄보다 뒤에 있어야 불 꺼졌을 때 작업표시줄을 덮음) -->
     <div id="club-dark"></div>
-    <canvas id="disco-light"></canvas>
+    <canvas id="disco-light" aria-hidden="true"></canvas>
 
     <!-- Meditation 사진 클릭 시 화면 전체를 덮는 화면 (클릭하면 닫힘)
          - 순서(아래→위) : 남색 픽셀 배경 → 뜨는 사진 → 반딧불이
          - 색·칸 크기·속도·반딧불이 설정은 script.js 의 Meditation 구역 맨 위
          - 뜨는 사진은 아래 img 경로만 바꾸면 됨 -->
-    <canvas id="bg-circle"></canvas>
+    <canvas id="bg-circle" aria-hidden="true"></canvas>
     <img id="bg-circle-img" src="images/meditation-img2.png" alt="">
-    <canvas id="firefly-canvas"></canvas>
+    <canvas id="firefly-canvas" aria-hidden="true"></canvas>
     <!-- Meditation 음악 : 유튜브 플레이어 (화면엔 안 보이고 소리만, 처음 틀 때 script.js 가 이 자리에 만듦) -->
     <div id="med-yt-box"><div id="med-yt"></div></div>
 

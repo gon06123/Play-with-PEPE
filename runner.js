@@ -229,9 +229,9 @@ root.innerHTML = `
     </div>
     <div class="chrome-frame">
         <div class="chrome-page">
-            <canvas class="chrome-canvas" width="600" height="200"></canvas>
+            <canvas class="chrome-canvas" width="600" height="200" role="img" aria-label="장애물을 뛰어넘으며 출근길을 달리는 페페 게임"></canvas>
             <div class="chrome-offline">
-                <h1>인터넷에 연결되어 있지 않음</h1>
+                <h2>인터넷에 연결되어 있지 않음</h2>
                 <p>다음 방법을 시도해 보세요.</p>
                 <ul>
                     <li>네트워크 케이블, 모뎀, 라우터 확인</li>

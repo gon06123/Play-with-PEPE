@@ -191,7 +191,7 @@ function scream(t) {
         const s = stage.getBoundingClientRect();
         const cx = s.left + s.width / 2, cy = s.top + s.height / 2;
         const from = Math.max(s.width, s.height) / 2;
-        const to = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
+        const to = Math.hypot(Math.max(cx, SW - cx), Math.max(cy, SH - cy));
         const rad = from + (to - from) * b * b;
         burst.style.background =
             `radial-gradient(circle at ${cx.toFixed(0)}px ${cy.toFixed(0)}px, ` +

@@ -518,7 +518,7 @@ function spawnSmoke() {
     const first = !document.querySelector('.smoke-msg');   // 처음 하나는 가운데, 나머지는 화면 안 아무 데나
     const win = smokeTpl.content.firstElementChild.cloneNode(true);
     document.body.appendChild(win);
-    const W = innerWidth - win.offsetWidth, H = innerHeight - win.offsetHeight;
+    const W = SW - win.offsetWidth, H = SH - win.offsetHeight;
     win.style.left = (first ? W / 2 : Math.random() * W) + 'px';
     win.style.top = (first ? H / 2 : Math.random() * H) + 'px';
     win.style.zIndex = ++smokeZ;
@@ -1194,8 +1194,8 @@ const ffCtx = ffCanvas.getContext('2d');
 
 // 지금 spread 값만큼 중앙에서 가까운 칸들을 칠하고, 그 안에 반딧불이 그림
 function drawSpread() {
-    const w = bgCircle.width = ffCanvas.width = innerWidth;
-    const h = bgCircle.height = ffCanvas.height = innerHeight;
+    const w = bgCircle.width = ffCanvas.width = SW;
+    const h = bgCircle.height = ffCanvas.height = SH;
     const cx = w / 2, cy = h / 2;
     // 원 반지름도 칸 단위로 끊어서 계단처럼 커지게
     const radius = Math.round(spread * Math.hypot(cx, cy) / BLOCK) * BLOCK;
@@ -1631,7 +1631,7 @@ if (brettCanvas) {
         }
 
         // 게임 화면 밖 (바탕화면 전체) 조명 : 화면에 보이는 디스코볼 위치에서 뻗어나감
-        const W = innerWidth, H = innerHeight;
+        const W = SW, H = SH;
         if (lightCv.width !== W || lightCv.height !== H) { lightCv.width = W; lightCv.height = H; }
         lctx.clearRect(0, 0, W, H);
         const cr = brettCanvas.getBoundingClientRect(), sc = cr.width / 640;

@@ -1,8 +1,10 @@
 /* =========================================================
-   크기 기준 : 1rem = 화면 너비의 1%
-   → 창 크기가 바뀌어도 피그마 디자인 비율 그대로 커지고 작아짐
+   크기 기준 : 1rem = 고정 화면 너비(--sw)의 1%
+   --sw·--sh = 창을 최대화했을 때의 화면 크기 (index.html <head> 의 스크립트가 잼)
+   → 창을 줄여도 요소는 변하지 않고, 창 밖으로 나간 부분은 잘림
+   → 전체화면처럼 그보다 커지면 커진 창에 맞춤
    ========================================================= */
-html { font-size: 1vw; }
+html { font-size: calc(var(--sw, 100vw) / 100); }
 
 /* =========================================================
    기본 색상 / 크기 - 여기만 바꿔도 전체 톤 변경
@@ -44,7 +46,15 @@ input:not([type]), input[type=text], input[type=search], textarea { cursor: text
 button, input, select { font-family: inherit; }
 
 /* 창 안 제목·본문 글자 */
-h1 { font-size: 4rem; line-height: 0.5; }
+/* (페이지 대표 제목 <h1> 은 바탕화면 타이틀 하나뿐이라, 창 안 제목은 <h2>) */
+#win-whatispepe h2 { font-size: 4rem; line-height: 0.5; margin: 0.67em 0; }
+
+/* What is PEPE 창 맨 아래 크레딧(출처) : 본문(p)보다 작은 글씨 */
+.credits { font-family: "DotGothic16", sans-serif; font-size: 1.2rem; line-height: 1.5; }
+.credits h3 { font-size: 2.4rem; margin: 0 0 1rem; }
+.credits h4 { font-size: 1.4rem; margin: 1.6rem 0 0.4rem; }
+.credits ul { margin: 0; padding-left: 2rem; }
+.credits .copyright { font-size: 1.3rem; margin: 2.4rem 0 0.5rem; text-align: center; }
 p {
     font-size: 1.5rem;
     line-height: 1.5;
@@ -64,9 +74,13 @@ hr {
 
 html, body {
     margin: 0;
-    height: 100%;
+    width: var(--sw, 100vw);    /* 화면 크기 고정 (창보다 크면 잘림) */
+    height: var(--sh, 100vh);
     overflow: hidden;       /* 브라우저 기본 스크롤바 제거 */
 }
+html { background: #000; }  /* 혹시 화면 밖으로 빈 곳이 보이면 흰색 대신 검정 */
+/* position: fixed 인 것들(창·작업표시줄 등)도 브라우저 창이 아니라 고정된 body 크기를 기준으로 배치 */
+body { contain: paint; }
 
 body {
     font-family: var(--font);
@@ -139,6 +153,7 @@ body {
     position: absolute;
     left: 50%;
     top: 0.5rem;
+    margin: 0;              /* <h1> 기본 여백 없애기 */
     transform: translateX(-50%);
     display: flex;
     align-items: center;

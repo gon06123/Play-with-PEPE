@@ -57,7 +57,7 @@
     cursor: var(--cur-hand);
     touch-action: manipulation;
 }
-.chrome-offline h1 {
+.chrome-offline h2 {
     margin: 1.4rem 0 0.8rem;
     font-size: 1.9rem;
     font-weight: 500;

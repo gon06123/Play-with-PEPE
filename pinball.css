@@ -7,7 +7,7 @@
    테이블 높이 = 화면 높이에서 작업표시줄·제목줄 자리를 뺀 만큼 (최대 48rem), 너비는 판 비율(600:780)대로
    점수판 너비 = --pb-side */
 #win-pinball {
-    --pb-h: min(48rem, calc(100vh - var(--taskbar-h, 3.1rem) - 6rem));
+    --pb-h: min(48rem, calc(var(--sh, 100vh) - var(--taskbar-h, 3.1rem) - 6rem));
     --u: calc(var(--pb-h) / 48);      /* 게임 안 크기 단위 : 테이블이 최대(48rem)일 때 1rem, 작아지면 같이 작아짐 */
     --pb-side: calc(17 * var(--u));   /* 점수판도 같은 비율로 → 화면이 낮아도 스크롤 없이 다 보임 */
     width: auto;
